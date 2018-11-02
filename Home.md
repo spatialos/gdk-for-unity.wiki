@@ -1,1 +1,1 @@
-Welcome to the gdk-for-unity wiki!
+This Wiki documents processes and information for developing the GDK for Unity.
