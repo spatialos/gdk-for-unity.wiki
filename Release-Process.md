@@ -8,7 +8,7 @@ This document outlines the process for releasing a version of the GDK for Unity 
 
 The process for releasing the GDK for Unity is as follows:
 
-1. Reach a consensus on the release version. Call a freeze on merges to master in `#dev-unity-internal`.
+1. Reach a consensus on the release version (we use [semantic versioning](https://semver.org/)). Call a freeze on merges to master in `#dev-unity-internal`.
 2. Create a branch locally called `feature/release-<version>`.
 3. Update all the versions of the Unity packages in the `package.json` to the release version.
 4. Take the changelog and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
