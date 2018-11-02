@@ -2,7 +2,7 @@
 
 This document outlines the process for releasing a version of the GDK for Unity and any starter projects. Its important to note that releases **do not** have to happen in lockstep. Note that any of these releases may require a docs roll out.
 
-Make an announcement on the forums ([example](https://forums.improbable.io/t/spatialos-gdk-for-unity-0-1-2-release/4841)) and post on the Discord in the `#unity` channel for any release. (Any releases that happen at once can be bundled into a single announcement.
+Make an announcement on the forums ([example](https://forums.improbable.io/t/spatialos-gdk-for-unity-0-1-2-release/4841)) and post on the Discord in the `#unity` channel for any release. (Any releases that happen at once can be bundled into a single announcement.)
 
 > This process will need to be reviewed once we hit beta.
 
