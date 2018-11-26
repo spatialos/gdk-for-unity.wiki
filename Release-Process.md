@@ -42,7 +42,7 @@ The process for releasing the FPS Starter Project is as follows:
     - Copy paste the release notes from the changelog into the release description.
 10. Publish the release.
 
-## Releasing the FPS Blank Project
+## Releasing the Blank Starter Project
 
 The process for releasing the FPS Blank Project is as follows:
 
