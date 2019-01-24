@@ -17,7 +17,7 @@ The process for releasing the GDK for Unity is as follows:
     - The changelog should have examples of how this should be done.
 5. Make a commit, push, open a PR, and run CI.
 6. Run the Release QA pipeline on CI to launch a cloud deployment. 
-	- Validate that you can connect a player and things work as expected.
+	- Validate that you can connect a client and things work as expected.
 7. Get approval on the PR and merge.
 8. Create a [release on Github](https://github.com/spatialos/gdk-for-unity/releases/new) targeted at the HEAD of master.
     - The name of the release should be "GDK for Unity Alpha Release `<version>`"
@@ -52,7 +52,8 @@ The process for releasing the FPS Blank Project is as follows:
 4. Take the changelog and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - The changelog should have examples of how this should be done.
 5. Make a commit, push, open a PR, and run CI.
-6. Run a local deployment and build out the workers. They should connect and nothing else.
+6. Run the Release QA pipeline on CI to launch a cloud deployment. 
+	- Validate that you can connect a client and things work as expected.
 7. Get approval on the PR and merge.
 8. Create a [release on Github](https://github.com/spatialos/gdk-for-unity-blank-starter-project/releases/new) targeted at the HEAD of master.
     - The name of the release should be "GDK for Unity Blank Project Alpha Release `<version>`"
