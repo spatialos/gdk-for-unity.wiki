@@ -2,60 +2,77 @@
 
 This document outlines the process for releasing a version of the GDK for Unity and any starter projects. Its important to note that releases **do not** have to happen in lockstep. Note that any of these releases may require a docs roll out.
 
-Make an announcement on the forums ([example](https://forums.improbable.io/t/spatialos-gdk-for-unity-0-1-2-release/4841)) and post on the Discord in the `#unity` channel for any release. (Any releases that happen at once can be bundled into a single announcement.)
-
 > This process will need to be reviewed once we hit beta.
 
-## Releasing the GDK for Unity
+## Pre-Validation
 
-The process for releasing the GDK for Unity is as follows:
+_These steps are common to all repositories._
 
-1. Reach a consensus on the release version (we use [semantic versioning](https://semver.org/)). Call a freeze on merges to master in `#dev-unity-internal`.
-2. Create a branch locally called `feature/release-<version>`.
-3. Update all the versions of the Unity packages in the `package.json` to the release version.
-4. Take the changelog and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
-    - The changelog should have examples of how this should be done.
-5. Make a commit, push, open a PR, and run CI.
-6. Run the Release QA pipeline on CI to launch a cloud deployment. 
-	- Validate that you can connect a client and things work as expected.
-7. Get approval on the PR and merge.
-8. Create a [release on Github](https://github.com/spatialos/gdk-for-unity/releases/new) targeted at the HEAD of master.
-    - The name of the release should be "GDK for Unity Alpha Release `<version>`"
-    - Copy paste the release notes from the changelog into the release description.
-9. Publish the release.
-
-## Releasing the FPS Starter Project
-
-The process for releasing the FPS Starter Project is as follows:
-
-1. Reach a consensus on the release version. Call a freeze on merges to master in `#dev-unity-internal`.
-2. Create a branch locally called `feature/release-<version>`.
+1. Call a freeze on merges to the develop branch in `#dev-unity-internal`.
+2. Create a branch locally based from develop called `feature/release-<version>`.
+	- `git checkout -b feature/release-<version> develop`
 3. _(Optional)_ Update the `gdk.pinned` version and any core package references.
 4. Update all the versions of the Unity packages in the `package.json` to the release version.
-5. Take the changelog and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
-    - The changelog should have examples of how this should be done.
-6. Make a commit, push, open a PR, and run CI.
-7. Run through the setup guide with a fresh copy of the branch.
-8. Get approval on the PR and merge.
-9. Create a [release on Github](https://github.com/spatialos/gdk-for-unity-fps-starter-project/releases/new) targeted at the HEAD of master.
-    - The name of the release should be "GDK for Unity FPS Starter Project Alpha Release `<version>`"
-    - Copy paste the release notes from the changelog into the release description.
-10. Publish the release.
+	- There will be a `package.json` is each of the `com.improbable.(.*)` folders in `workers/unity/Packages`. 
+5. Open `CHANGELOG.md` and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
+    - There will be examples in the changelog of how this should be done.
+6. Update the release version in `packer.config.json` in the root of the repository.
+7. Make a commit, push, open a PR into develop.
 
-## Releasing the Blank Starter Project
+## Validation (Core)
+1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
+2. Run the Release QA pipeline in TeamCity. 
+	- This will launch a deployment.
+3. Connect a Windows and MacOS client via the launcher to the deployment.
+4. Connect a mobile client (both iOS and Android) with development authentication.
 
-The process for releasing the FPS Blank Project is as follows:
+## Validation (FPS)
+1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
+	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
+3. Connect a Windows and MacOS client via the launcher to the deployment.
+4. Connect a mobile client (both iOS and Android) with development authentication.
 
-1. Reach a consensus on the release version. Call a freeze on merges to master in `#dev-unity-internal`.
-2. Create a branch locally called `feature/release-<version>`.
-3. _(Optional)_ Update the `gdk.pinned` version and any core package references.
-4. Take the changelog and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
-    - The changelog should have examples of how this should be done.
-5. Make a commit, push, open a PR, and run CI.
-6. Run the Release QA pipeline on CI to launch a cloud deployment. 
-	- Validate that you can connect a client and things work as expected.
-7. Get approval on the PR and merge.
-8. Create a [release on Github](https://github.com/spatialos/gdk-for-unity-blank-starter-project/releases/new) targeted at the HEAD of master.
-    - The name of the release should be "GDK for Unity Blank Project Alpha Release `<version>`"
-    - Copy paste the release notes from the changelog into the release description.
-9. Publish the release.
+## Validation (Blank)
+1. Run the Release QA pipeline in TeamCity. 
+	- This will launch a deployment.
+3. Connect a Windows and MacOS client via the launcher to the deployment.
+4. Connect a mobile client (both iOS and Android) with development authentication.
+
+> Note that when you connect, nothing will appear on screen - in the Inspector however, there should be a Player entity.
+
+## Validation (Docs)
+1. Upload docs to docs-testing using Improbadoc.
+2. Validate that Improbadoc reports no broken links.
+3. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
+
+## Pre-Release
+1. Merge the PR from `feature/release-<version>` into `develop`.
+2. Draft a release at the HEAD of develop from the Github Releases page. 
+3. Copy the release notes into the body.
+4. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
+
+## Release
+1. **Rebase** master against develop.
+	- `git checkout master && git rebase develop`.
+	- Make sure both branches are up to date before running this command. If you are unsure, please ask for help.
+2. Push master.
+	- `git checkout master && git push -f origin master`
+	- Note that this action is potentially destructive, be very sure before you do this.
+3. Publish the release. 
+4. Publish the docs to live using Improbadoc
+5. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
+
+## Appendix
+
+<details>
+  <summary>Forum Post Template</summary>
+
+ We are happy to announce the release of version x.y.z of the SpatialOS GDK for Unity along with updated versions of our FPS Starter Project and Blank Starter Project.
+
+Please see the detailed release notes on GitHub:
+
+GDK for Unity - https://github.com/spatialos/gdk-for-unity/releases/tag/x.y.z<br/>
+FPS Starter Project - https://github.com/spatialos/gdk-for-unity-fps-starter-project/releases/tag/x.y.z <br/>
+Blank Starter Project - https://github.com/spatialos/gdk-for-unity-blank-project/releases/tag/x.y.z<br/>
+
+</details>
