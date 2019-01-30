@@ -56,10 +56,10 @@ _These steps are common to all repositories._
 	- `git checkout master && git rebase develop`.
 	- Make sure both branches are up to date before running this command. If you are unsure, please ask for help.
 2. Push master.
-	- Remove branch protection from the `master` branch.
-        - Run `git checkout master && git push -f origin master`
-	- Note that this action is potentially destructive, be very sure before you do this. 
-        - Add branch protection to the `master` branch.
+	- Remove branch protection from the `master`.
+	- Run `git checkout master && git push -f origin` 
+	- Note that this action is potentially destructive, be very sure before you do .
+	- Add branch protection to the `master` branch.
 3. Publish the release. 
 4. Publish the docs to live using Improbadoc
 5. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
