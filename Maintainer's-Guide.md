@@ -1,5 +1,11 @@
 > This guide is aimed at maintainers of the repository - not external contributors. 
 
+- [Branching Strategy](#branching-strategy)
+- [Labels](#labels)
+- [Issues](#issues)
+- [Milestones](#milestones)
+- [Roadmap](#roadmap)
+
 # Branching Strategy
 
 > This applies to the `gdk-for-unity`, `gdk-for-unity-fps-starter-project`, and `gdk-for-unity-blank-project` repositories.
