@@ -93,8 +93,23 @@ A tracking issue should contain:
 
 # Milestones
 
-TODO
+Another way of categorizing and filtering PRs and issues is to use Milestones. These Milestones correspond to a Fix Version in JIRA and eventually to a Release in Github.
+
+* PRs should have a milestone added once it is known which release the PR will land 
+* Issues should have milestones added once it is known which release the issue will be closed in.
 
 # Roadmap
 
-TODO
+We publish a [public roadmap](https://github.com/spatialos/gdk-for-unity/projects/1) to let users know when features are ready to land. The first three columns are buckets of features that are in the various stages of development:
+
+* **In Research** - These features are still being researched for feasibility, use cases, and existing solutions. Features listed here may still be speculative and are not guaranteed to be done.
+* **In Design** - These features are still in the design phase and implementation has not begun.
+* **In Implementation** - These features are undergoing implementation and has not been targeted at a particular release.
+
+The columns to the right of these three represents specific releases. Releases are either planned (denoted with `[Planned]`) or done (denoted with `[Done]`). 
+
+In the column of each release are features that were/are going to be released in that release. Until a release has been completed, features may slip from release to release. 
+
+Once we have a planned release date for a release, we should add a card to the top of the column stating that the release is provisionally planned for a certain date.
+
+When a release is released, we should edit the card stating the release date to "Released on x/y/z" with a link to the release notes.
