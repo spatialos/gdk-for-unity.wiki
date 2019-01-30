@@ -1,4 +1,4 @@
-> This guide is aimed at maintainers of the repository - not external contributors. 
+> This guide is aimed at maintainers of the repository - not external contributors or users. 
 
 - [Branching Strategy](#branching-strategy)
 - [Labels](#labels)
