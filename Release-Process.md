@@ -9,8 +9,8 @@ This document outlines the process for releasing a version of the GDK for Unity 
 _These steps are common to all repositories._
 
 1. Call a freeze on merges to the develop branch in `#dev-unity-internal`.
-2. Create a branch locally based from develop called `feature/release-<version>`.
-	- `git checkout -b feature/release-<version> develop`
+2. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
+	- `git checkout -b feature/release-<version> origin/develop`
 3. _(Optional)_ Update the `gdk.pinned` version and any core package references.
 4. Update all the versions of the Unity packages in the `package.json` to the release version.
 	- There will be a `package.json` is each of the `com.improbable.(.*)` folders in `workers/unity/Packages`. 
