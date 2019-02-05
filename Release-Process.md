@@ -12,8 +12,9 @@ _These steps are common to all repositories._
 1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
 	- `git checkout -b feature/release-<version> origin/develop`
 1. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
-1. Update all the versions of the Unity packages in the `package.json` to the release version.
-	- There will be a `package.json` is each of the `com.improbable.(.*)` folders in `workers/unity/Packages`. 
+1. Update the `version` field in every `package.json` file in the repository so that they the match the release version.
+	- There is a `package.json` file in each of the `com.improbable.*` folders in `gdk-for-unity/workers/unity/Packages`.
+	- You must also update the version of the packages referenced in the `dependencies` field in these files.
 1. Open `CHANGELOG.md` and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - There will be examples in the changelog of how this should be done.
 1. Update the release version in `packer.config.json` in the root of the repository.
