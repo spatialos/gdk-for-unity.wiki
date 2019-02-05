@@ -9,60 +9,60 @@ This document outlines the process for releasing a version of the GDK for Unity 
 _These steps are common to all repositories._
 
 1. Call a freeze on merges to the develop branch in `#dev-unity-internal`.
-2. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
+1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
 	- `git checkout -b feature/release-<version> origin/develop`
-3. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
-4. Update all the versions of the Unity packages in the `package.json` to the release version.
+1. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
+1. Update all the versions of the Unity packages in the `package.json` to the release version.
 	- There will be a `package.json` is each of the `com.improbable.(.*)` folders in `workers/unity/Packages`. 
-5. Open `CHANGELOG.md` and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
+1. Open `CHANGELOG.md` and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - There will be examples in the changelog of how this should be done.
-6. Update the release version in `packer.config.json` in the root of the repository.
-7. Make a commit, push, open a PR into develop.
+1. Update the release version in `packer.config.json` in the root of the repository.
+1. Make a commit, push, open a PR into develop.
 
 ## Validation (Core)
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
-2. Run the Release QA pipeline in TeamCity. 
+1. Run the Release QA pipeline in TeamCity. 
 	- This will launch a deployment.
-3. Connect a Windows and MacOS client via the launcher to the deployment.
-4. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows and MacOS client via the launcher to the deployment.
+1. Connect a mobile client (both iOS and Android) with development authentication.
 
 ## Validation (FPS)
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
 	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
-3. Connect a Windows and MacOS client via the launcher to the deployment.
-4. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows and MacOS client via the launcher to the deployment.
+1. Connect a mobile client (both iOS and Android) with development authentication.
 
 ## Validation (Blank)
 1. Run the Release QA pipeline in TeamCity. 
 	- This will launch a deployment.
-3. Connect a Windows and MacOS client via the launcher to the deployment.
-4. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows and MacOS client via the launcher to the deployment.
+1. Connect a mobile client (both iOS and Android) with development authentication.
 
 > Note that when you connect, nothing will appear on screen - in the Inspector however, there should be a Player entity.
 
 ## Validation (Docs)
 1. Upload docs to docs-testing using Improbadoc.
-2. Validate that Improbadoc reports no broken links.
-3. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
+1. Validate that Improbadoc reports no broken links.
+1. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
 
 ## Pre-Release
 1. Merge the PR from `feature/release-<version>` into `develop`.
-2. Draft a release at the HEAD of develop from the Github Releases page. 
-3. Copy the release notes into the body.
-4. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
+1. Draft a release at the HEAD of develop from the Github Releases page. 
+1. Copy the release notes into the body.
+1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
 
 ## Release
 1. **Rebase** master against develop.
 	- `git checkout master && git rebase develop`.
 	- Make sure both branches are up to date before running this command. If you are unsure, please ask for help.
-2. Push master.
+1. Push master.
 	- Remove branch protection from the `master`.
 	- Run `git checkout master && git push -f origin` 
 	- Note that this action is potentially destructive, be very sure before you do .
 	- Add branch protection to the `master` branch.
-3. Publish the release. 
-4. Publish the docs to live using Improbadoc
-5. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
+1. Publish the release. 
+1. Publish the docs to live using Improbadoc
+1. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
 
 ## Appendix
 
