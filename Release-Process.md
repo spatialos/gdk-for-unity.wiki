@@ -4,6 +4,10 @@ This document outlines the process for releasing a version of the GDK for Unity 
 
 > This process will need to be reviewed once we hit beta.
 
+## Terminology
+* **Release version** is the version of the SpatialOS GDK for Unity that you are releasing by performing the steps in this document.
+* **Previous version** is the latest version of the SpatialOS GDK for Unity that is currently released to customers. You can find out what this version is [here](https://github.com/spatialos/gdk-for-unity/releases).
+
 ## Pre-Validation
 
 _These steps are common to all repositories._
@@ -17,8 +21,8 @@ _These steps are common to all repositories._
 	- You must also update the version of the packages referenced in the `dependencies` field in these files.
 1. Open `CHANGELOG.md`, which is in the root of the repository, and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - Look at the previous release versions in the changelog to see how this should be done.
-1. Update the release version in `packer.config.json` in the root of the repository.
-1. Make a commit, push, open a PR into develop.
+1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
+1. Make a commit, push, open a PR into `develop`.
 
 ## Validation (Core)
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
