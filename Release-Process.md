@@ -7,6 +7,8 @@ This document outlines the process for releasing a version of the GDK for Unity 
 ## Terminology
 * **Release version** is the version of the SpatialOS GDK for Unity that you are releasing by performing the steps in this document.
 * **Previous version** is the latest version of the SpatialOS GDK for Unity that is currently released to customers. You can find out what this version is [here](https://github.com/spatialos/gdk-for-unity/releases).
+* **Pre-alpha version**: The SpatialOS GDK for Unity is currently in [alpha](https://docs.improbable.io/reference/13.3/shared/release-policy#maturity-stages), but some of our feature modules  
+(such as the Mobile feature module) are still in pre-alpha. This is indicated by their version number, which will be formatted `0.0.x` instead of `0.1.x`, to indicate their pre-alpha state.
 
 ## Pre-Validation
 
@@ -19,6 +21,7 @@ _These steps are common to all repositories._
 1. Update the `version` field in every `package.json` file in the repository so that they the match the release version.
 	- There is a `package.json` file in each of the `com.improbable.*` folders in `gdk-for-unity/workers/unity/Packages`.
 	- You must also update the version of the packages referenced in the `dependencies` field in these files.
+	- The version number of pre-alpha packages, such as Mobile, should be also be updated by, but they should remain in pre-alpha unless they have met our [criteria](https://docs.improbable.io/reference/13.3/shared/release-policy#maturity-stages) for alpha.
 1. Open `CHANGELOG.md`, which is in the root of the repository, and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - Look at the previous release versions in the changelog to see how this should be done.
 1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
