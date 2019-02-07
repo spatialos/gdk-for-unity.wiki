@@ -28,8 +28,9 @@ _These steps are common to all repositories._
 1. Make a commit, push, open a PR into `develop`.
 
 ## Validation (Core)
+1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/content/get-started/set-up), including installing the mobile dependencies.
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
-1. Run the Release QA pipeline in TeamCity. 
+1. Run the Release QA pipeline in Buildkite. 
 	- This will launch a deployment.
 1. Connect a Windows and MacOS client via the launcher to the deployment.
 1. Connect a mobile client (both iOS and Android) with development authentication.
@@ -41,7 +42,7 @@ _These steps are common to all repositories._
 1. Connect a mobile client (both iOS and Android) with development authentication.
 
 ## Validation (Blank)
-1. Run the Release QA pipeline in TeamCity. 
+1. Run the Release QA pipeline in Buildkite. 
 	- This will launch a deployment.
 1. Connect a Windows and MacOS client via the launcher to the deployment.
 1. Connect a mobile client (both iOS and Android) with development authentication.
