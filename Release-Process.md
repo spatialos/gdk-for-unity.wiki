@@ -27,6 +27,18 @@ _These steps are common to all repositories._
 1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
 1. Make a commit, push, open a PR into `develop`.
 
+## Implementing fixes
+
+If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
+
+* Raise a bug ticket detailing the blocker.
+* `git checkout feature/release-<version>` if you are not on the release branch already.
+* `git checkout -b bugfix/UTY-xxx`
+* Fix the defect.
+* Make a commit, push, open a PR into `feature/release-<version>`.
+* When this PR is merged, `git checkout feature/release-<version>` and re-test the defect to ensure you fixed it.
+* Continue the validation steps from where you left off.
+
 ## Validation (Core)
 1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/content/get-started/set-up), including installing the mobile dependencies.
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
