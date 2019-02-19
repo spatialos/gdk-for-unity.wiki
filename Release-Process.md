@@ -29,6 +29,8 @@ _These steps are common to all repositories._
 
 ## Implementing fixes
 
+_If you're making a docs fix, replace `feature/release-<version>` with docs/improbadoc-conversion when executing the below steps._
+
 If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
 
 * Raise a bug ticket detailing the blocker.
