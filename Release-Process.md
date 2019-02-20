@@ -49,6 +49,8 @@ If at any point in the below validation steps you encounter a blocker, you must 
 1. Connect a Windows and MacOS client via the launcher to the deployment.
 1. Connect a mobile client (both iOS and Android) with development authentication.
 
+When the steps above have been executed, merge `feature/release-<version>` into `develop`.
+
 ## Validation (FPS)
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
 	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
