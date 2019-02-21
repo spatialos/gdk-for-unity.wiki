@@ -18,13 +18,13 @@ _These steps are common to all repositories._
 1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
 	- `git checkout -b feature/release-<version> origin/develop`
 1. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
+1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
 1. Update the `version` field in every `package.json` file in the repository so that they the match the release version.
 	- There is a `package.json` file in each of the `com.improbable.*` folders in `gdk-for-unity/workers/unity/Packages`.
 	- You must also update the version of the packages referenced in the `dependencies` field in these files.
 	- The version number of pre-alpha packages, such as Mobile, should be also be updated by, but they should remain in pre-alpha unless they have met our [criteria](https://docs.improbable.io/reference/13.3/shared/release-policy#maturity-stages) for alpha.
 1. Open `CHANGELOG.md`, which is in the root of the repository, and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - Look at the previous release versions in the changelog to see how this should be done.
-1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
 1. Make a commit, push, open a PR into `develop`.
 
 ## Implementing fixes
