@@ -70,23 +70,18 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 1. Validate that Improbadoc reports no broken links.
 1. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
 
-## Pre-Release
-1. Merge the PR from `feature/release-<version>` into `develop`.
-1. Draft a release at the HEAD of develop from the Github Releases page. 
-1. Copy the release notes into the body.
-1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
-
 ## Release
-1. **Rebase** master against develop.
-	- `git checkout master && git rebase develop`.
-	- Make sure both branches are up to date before running this command. If you are unsure, please ask for help.
-1. Push master.
-	- Remove branch protection from the `master`.
-	- Run `git checkout master && git push -f origin` 
-	- Note that this action is potentially destructive, be very sure before you do .
-	- Add branch protection to the `master` branch.
-1. Publish the release. 
-1. Publish the docs to live using Improbadoc
+1. Merge the PR from `feature/release-<version>` into `develop`.
+1. **Rebase** master against develop by running `git checkout origin/master && git rebase origin/develop`.
+1. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from the `master`.
+1. Run `git checkout master && git push -f origin`.
+Note that this action is potentially destructive, be very sure before you perform it.
+1. Re-add [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) to the `master` branch.
+1. Using the Github Releases page, draft a release at the HEAD of `master`. Copy and paste the release notes from CHANGELOG.md.
+1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
+1. Publish the release.
+1. `git checkout docs/improbadoc-conversion`.
+1. Publish the docs to live using Improbadoc commands listed [here}(https://improbableio.atlassian.net/wiki/spaces/GBU/pages/327485360/Publishing+GDK+Docs).
 1. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
 
 ## Appendix
