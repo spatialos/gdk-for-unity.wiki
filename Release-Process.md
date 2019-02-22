@@ -82,7 +82,11 @@ Note that this action is potentially destructive, be very sure before you perfor
 1. Publish the release.
 1. `git checkout docs/improbadoc-conversion`.
 1. Publish the docs to live using Improbadoc commands listed [here}(https://improbableio.atlassian.net/wiki/spaces/GBU/pages/327485360/Publishing+GDK+Docs).
-1. Publish a notice in the forums, on Discord (#unity channel), and in the #releases channel in Slack.
+1. Announce the release in:
+Forums
+Discord (#unity channel)
+Slack (#releases channel)
+Email (spatialos-announce)
 
 ## Appendix
 
