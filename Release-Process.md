@@ -14,7 +14,7 @@ This document outlines the process for releasing a version of the GDK for Unity 
 
 _These steps are common to all repositories._
 
-1. Call a freeze on merges to the develop branch in `#dev-unity-internal`.
+1. Call a freeze on merges to the `develop` branch in `#dev-unity-internal`. Ask is anyone @here knows of any blocking defects in code or docs that should be resolved prior to commencement of the release process.
 1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
 	- `git checkout -b feature/release-<version> origin/develop`
 1. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
