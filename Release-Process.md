@@ -51,6 +51,11 @@ If at any point in the below validation steps you encounter a blocker, you must 
 
 When the steps above have been executed, merge `feature/release-<version>` into `develop`.
 
+1. After `feature/release-<version>` has been merged into develop, we need to generate updated API documentation.
+1. To do this, run `./ci/generate-docs.sh <commit_hash>` where `<commit_hash>` is the HEAD of develop. 
+	- If you have the [Hub CLI](https://github.com/spatialos/gdk-for-unity/wiki/Maintainer's-Guide#tools) setup - it should create a PR automatically.
+	- If not, the branch will be pushed and you can manually create the PR.
+
 ## Validation (FPS)
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
 	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
