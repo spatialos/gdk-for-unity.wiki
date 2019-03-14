@@ -5,6 +5,7 @@
 - [Issues](#issues)
 - [Milestones](#milestones)
 - [Roadmap](#roadmap)
+- [Tools](#tools) 
 
 # Branching Strategy
 
@@ -113,3 +114,10 @@ In the column of each release are features that were/are going to be released in
 Once we have a planned release date for a release, we should add a card to the top of the column stating that the release is provisionally planned for a certain date.
 
 When a release is released, we should edit the card stating the release date to "Released on x/y/z" with a link to the release notes.
+
+# Tools
+
+The following is a list of tools that you may find useful.
+- [Hub CLI](https://github.com/github/hub) - a CLI for interacting with Github. This is optionally used with the `ci/generate-api-docs.sh` script. 
+- [Buildkite CLI](https://github.com/buildkite/cli) - a CLI for interacting with Buildkite. This allows you to run and debug pipelines locally on your machine.
+- [Misc Git CLI tools](https://github.com/jamiebrynes7/git-tools) - a little shameless self-promotion. Two tools that make swapping branches and cleaning your local repositoryt easier.
