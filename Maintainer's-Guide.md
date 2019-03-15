@@ -1,11 +1,13 @@
 > This guide is aimed at maintainers of the repository - not external contributors or users. 
 
 - [Branching Strategy](#branching-strategy)
+	- [Docs Workflow](#docs-workflow)
 - [Labels](#labels)
 - [Issues](#issues)
 - [Milestones](#milestones)
 - [Roadmap](#roadmap)
-- [Tools](#tools) 
+- [Tools](#tools)
+
 
 # Branching Strategy
 
@@ -31,6 +33,36 @@ When you are happy for your branch to be reviewed:
 2. Fill in the PR template sections (where appropriate). 
 3. Select 2-3 reviewers depending on the size/complexity of your PR.
 4. Add relevant [labels](#labels) and [milestone](#milestones).
+
+### Docs Workflow
+
+Currently, the Improbadoc source for our website documentation is stored in a separate branch to the code source. There are two docs branches that you need to know about. `docs-current` and `docs-next`. 
+
+- `docs-current`: This branch contains what is currently live on our website. Roughly equivalent to `master`. The only PRs permitted to be merged to this branch are: hotfixes and `docs-next` at release time. (Note that this is enforced by you, the maintainer). 
+- `docs-next`: This branch contains the next version of the docs to be published at next release. All PRs are permitted to be merged to this branch. 
+
+The following describes the workflow for each type of change.
+
+#### I have a change to the docs for the next release
+
+1. Branch off of `docs-next`.
+2. Make changes and open PR into `docs-next`.
+3. Get approval from at least one tech writer.
+4. Merge.
+
+#### I have a hotfix to the docs that are currently live.
+
+1. Branch off of `docs-current`.
+2. Make changes and open PR into `docs-current`.
+3. Get approval from at least one tech writer.
+4. Merge.
+5. Deploy `docs-current` (docs on this coming soon ™️).
+6. Branch off of `docs-next`.
+7. Rebase against `docs-current`. You may need to resolve conflicts.
+8. Open a *rebase* PR into `docs-next`.
+9. Rebase merge into `docs-next`.
+
+**You need to be careful about using rebase rather than merge / squash merge so that the history stays consistent. If you are unsure about using `git rebase`, ask someone for help. Its a very powerful tool in Git.**
 
 ### Experimental Branches
 
@@ -121,3 +153,4 @@ The following is a list of tools that you may find useful.
 - [Hub CLI](https://github.com/github/hub) - a CLI for interacting with Github. This is optionally used with the `ci/generate-api-docs.sh` script. 
 - [Buildkite CLI](https://github.com/buildkite/cli) - a CLI for interacting with Buildkite. This allows you to run and debug pipelines locally on your machine.
 - [Misc Git CLI tools](https://github.com/jamiebrynes7/git-tools) - a little shameless self-promotion. Two tools that make swapping branches and cleaning your local repositoryt easier.
+
