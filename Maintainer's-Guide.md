@@ -46,6 +46,9 @@ The following describes the workflow for each type of change.
 #### I have a change to the docs for the next release
 
 1. Branch off of `docs-next`.
+```
+git checkout -b docs/my-feature docs-next
+```
 2. Make changes and open PR into `docs-next`.
 3. Get approval from at least one tech writer.
 4. Merge.
@@ -53,12 +56,21 @@ The following describes the workflow for each type of change.
 #### I have a hotfix to the docs that are currently live.
 
 1. Branch off of `docs-current`.
+```
+git checkout -b docs/my-hotfix docs-current
+```
 2. Make changes and open PR into `docs-current`.
 3. Get approval from at least one tech writer.
 4. Merge.
 5. Deploy `docs-current` (docs on this coming soon ™️).
 6. Branch off of `docs-next`.
+```
+git checkout -b docs/my-hotfix-next docs-next
+```
 7. Rebase against `docs-current`. You may need to resolve conflicts.
+```
+git pull --rebase origin docs-current
+```
 8. Open a *rebase* PR into `docs-next`.
 9. Rebase merge into `docs-next`.
 
