@@ -56,6 +56,8 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 	- If you have the [Hub CLI](https://github.com/spatialos/gdk-for-unity/wiki/Maintainer's-Guide#tools) setup - it should create a PR automatically.
 	- If not, the branch will be pushed and you can manually create the PR.
 
+> Note that currently the API ToC cannot be included automatically in the main ToC so updating the ToC is _still manual_. After the branch is pushed, you'll need to check it out and copy the contents of `docs/api/.toc/toc.md` into the appropriate place in `docs/toc.md`.
+
 ## Validation (FPS)
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
 	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
