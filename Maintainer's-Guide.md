@@ -7,7 +7,7 @@
 - [Milestones](#milestones)
 - [Roadmap](#roadmap)
 - [Tools](#tools)
-
+	- [Git Aliases](#git-aliases)
 
 # Branching Strategy
 
@@ -165,4 +165,28 @@ The following is a list of tools that you may find useful.
 - [Hub CLI](https://github.com/github/hub) - a CLI for interacting with Github. This is optionally used with the `ci/generate-api-docs.sh` script. 
 - [Buildkite CLI](https://github.com/buildkite/cli) - a CLI for interacting with Buildkite. This allows you to run and debug pipelines locally on your machine.
 - [Misc Git CLI tools](https://github.com/jamiebrynes7/git-tools) - a little shameless self-promotion. Two tools that make swapping branches and cleaning your local repositoryt easier.
+
+## Git Aliases
+
+The following are some aliases you may find useful. See [Git Aliases](https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases) for the details of adding these.
+
+1. `ff = pull --rebase origin`
+	- This alias is useful for fast forwarding your branch's base. 
+	- Example usage: `git ff develop` to fast forward your branch against `develop`.
+2. `lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit`
+	- This alias gives you a more legible and compact `git log`. For example: 
+	```
+	jamiebrynes /c/Workspace/Develop/docs  (docs/toc-tweaks)
+	λ git lg -n10
+	* 8ec1009e - (HEAD -> docs/toc-tweaks, origin/docs/toc-tweaks) remove broken toc (17 hours ago) <Jamie Brynes>
+	* 5d30c377 - feedback (17 hours ago) <Jamie Brynes>
+	* aaa6386c - (docs/tutorial-tweaks) tutorial tweaks (18 hours ago) <Jamie Brynes>
+	* 5545357d - (origin/docs/cleanup, docs/cleanup) tweak (18 hours ago) <Jamie Brynes>
+	* ec42e6e8 - update images (2 days ago) <Jamie Brynes>
+	* 69e5a12b - more changes (2 days ago) <Jamie Brynes>
+	* 6bb14933 - more changes (2 days ago) <Jamie Brynes>
+	* c7991d83 - build workers (2 days ago) <Jamie Brynes>
+	* ce07b927 - more setup changes (2 days ago) <Jamie Brynes>
+	* 4f2c3ff2 - setup changes (2 days ago) <Jamie Brynes>
+	```
 
