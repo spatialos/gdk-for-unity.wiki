@@ -59,6 +59,8 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 > Note that currently the API ToC cannot be included automatically in the main ToC so updating the ToC is _still manual_. After the branch is pushed, you'll need to check it out and copy the contents of `docs/api/.toc/toc.md` into the appropriate place in `docs/toc.md`.
 
 ## Validation (FPS)
+1. Open the map builder window found in: `SpatialOS/Map Builder`.
+	- Ensure that a 24 layer map generated with default map builder settings matches the navmesh in the `FPS-Development` and `FPS-SimulatedPlayerCoordinator` scenes.
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
 	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
 1. Connect a Windows and MacOS client via the launcher to the deployment.
