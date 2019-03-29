@@ -67,14 +67,17 @@ git checkout -b docs/my-hotfix docs-current
 ```
 git checkout -b docs/my-hotfix-next docs-next
 ```
-7. Rebase against `docs-current`. You may need to resolve conflicts.
+7. Cherry pick the squashed merge commit from `docs-current`. You may need to resolve conflicts.
+To find the commit hash: 
 ```
-git pull --rebase origin docs-current
+git log docs-current
 ```
-8. Open a *rebase* PR into `docs-next`.
-9. Rebase merge into `docs-next`.
-
-**You need to be careful about using rebase rather than merge / squash merge so that the history stays consistent. If you are unsure about using `git rebase`, ask someone for help. Its a very powerful tool in Git.**
+To cherry-pick the commit:
+```
+git cherry-pick <commit-hash>
+```
+8. Open PR into `docs-next`.
+9. Merge into `docs-next`.
 
 ### Experimental Branches
 
