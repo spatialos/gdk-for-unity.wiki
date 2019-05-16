@@ -110,6 +110,9 @@ Note that this action is potentially destructive, be very sure before you perfor
 1. Publish the docs to live using Improbadoc commands listed [here](https://improbableio.atlassian.net/wiki/spaces/GBU/pages/327485360/Publishing+GDK+Docs).
 	- You *must* perform `improbadoc build` before publishing docs.
 1. Verify the correct docs changes are live.
+1. Disable branch protection on `docs-current`
+1. Force push `docs-next` as the new `docs-current`
+1. Enable branch protection on `docs-current`
 
 ### Announce release
 1. Draft an announcement on:
