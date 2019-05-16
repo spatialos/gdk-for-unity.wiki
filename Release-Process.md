@@ -7,29 +7,28 @@ This document outlines the process for releasing a version of the GDK for Unity 
 ## Terminology
 * **Release version** is the version of the SpatialOS GDK for Unity that you are releasing by performing the steps in this document.
 * **Previous version** is the latest version of the SpatialOS GDK for Unity that is currently released to customers. You can find out what this version is [here](https://github.com/spatialos/gdk-for-unity/releases).
-* **Pre-alpha version**: The SpatialOS GDK for Unity is currently in [alpha](https://docs.improbable.io/reference/13.3/shared/release-policy#maturity-stages), but some of our feature modules  
+* **Pre-alpha version**: The SpatialOS GDK for Unity is currently in [alpha](https://docs.improbable.io/reference/latest/shared/release-policy#maturity-stages), but some of our feature modules  
 (such as the Mobile feature module) are still in pre-alpha. This is indicated by their version number, which will be formatted `0.0.x` instead of `0.1.x`, to indicate their pre-alpha state.
 
 ## Pre-Validation
 
 _These steps are common to all repositories._
 
-1. Call a freeze on merges to the `develop` branch in `#dev-unity-internal`. Ask is anyone @here knows of any blocking defects in code or docs that should be resolved prior to commencement of the release process.
+1. Call a freeze on merges to the `develop` branch in `#dev-unity-internal`. Ask if anyone @here knows of any blocking defects in code or docs that should be resolved prior to commencement of the release process.
 1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
 	- `git checkout -b feature/release-<version> origin/develop`
-1. Check if the `gdk.pinned` file is present in the root of the repository. If it is, ask in `#dev-unity-internal` if the SpatialOS version and/or any core package references need to be updated.
 1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
 1. Update the `version` field in every `package.json` file in the repository so that they the match the release version.
 	- There is a `package.json` file in each of the `com.improbable.*` folders in `gdk-for-unity/workers/unity/Packages`.
 	- You must also update the version of the packages referenced in the `dependencies` field in these files.
-	- The version number of pre-alpha packages, such as Mobile, should be also be updated by, but they should remain in pre-alpha unless they have met our [criteria](https://docs.improbable.io/reference/13.3/shared/release-policy#maturity-stages) for alpha.
+	- The version number of pre-alpha packages, such as Mobile, should be also be updated by, but they should remain in pre-alpha unless they have met our [criteria](https://docs.improbable.io/reference/latest/shared/release-policy#maturity-stages) for alpha.
 1. Open `CHANGELOG.md`, which is in the root of the repository, and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
     - Look at the previous release versions in the changelog to see how this should be done.
 1. Make a commit, push, open a PR into `develop`.
 
 ## Implementing fixes
 
-_If you're making a docs fix, replace `feature/release-<version>` with docs/improbadoc-conversion when executing the below steps._
+_If you're making a docs fix, replace `feature/release-<version>` with `docs-next` when executing the below steps._
 
 If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
 
@@ -44,10 +43,15 @@ If at any point in the below validation steps you encounter a blocker, you must 
 ## Validation (Core)
 1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/content/get-started/set-up), including installing the mobile dependencies.
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
+1. Validate that all Deployment Launcher functionality works as expected.
 1. Run the Release QA pipeline in Buildkite. 
 	- This will launch a deployment.
 1. Connect a Windows and MacOS client via the launcher to the deployment.
 1. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows client to a local deployment.
+1. Connect a Mac client to a local deployment.
+1. Connect a mobile iOS client to a local deployment.
+1. Connect a mobile Android client to a local deployment.
 
 When the steps above have been executed, merge `feature/release-<version>` into `develop`.
 
@@ -59,18 +63,27 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 > Note that currently the API ToC cannot be included automatically in the main ToC so updating the ToC is _still manual_. After the branch is pushed, you'll need to check it out and copy the contents of `docs/api/.toc/toc.md` into the appropriate place in `docs/toc.md`.
 
 ## Validation (FPS)
+1. Update the `gdk.pinned` file with the commit hash at the head of `develop`.
 1. Open the map builder window found in: `SpatialOS/Map Builder`.
 	- Ensure that a 24 layer map generated with default map builder settings matches the navmesh in the `FPS-Development` and `FPS-SimulatedPlayerCoordinator` scenes.
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
-	- Use `cloud_launch_large.json` and `cloud_launch_large_sim_players.json` for the configs.
-1. Connect a Windows and MacOS client via the launcher to the deployment.
-1. Connect a mobile client (both iOS and Android) with development authentication.
+	1. Ensure a cloud deployment launches successfully without modifying the default deployment configuration.
+	1. Connect a Windows and MacOS client via the launcher to the deployment.
+	1. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows client to a local deployment.
+1. Connect a Mac client to a local deployment.
+1. Connect a mobile iOS client to a local deployment.
+1. Connect a mobile Android client to a local deployment.
 
 ## Validation (Blank)
-1. Run the Release QA pipeline in Buildkite. 
-	- This will launch a deployment.
-1. Connect a Windows and MacOS client via the launcher to the deployment.
-1. Connect a mobile client (both iOS and Android) with development authentication.
+1. Update the `gdk.pinned` file with the commit hash at the head of `develop`.
+1. Run the Release QA pipeline in Buildkite to launch a cloud deployment.
+	1. Connect a Windows and MacOS client via the launcher to the deployment.
+	1. Connect a mobile client (both iOS and Android) with development authentication.
+1. Connect a Windows client to a local deployment.
+1. Connect a Mac client to a local deployment.
+1. Connect a mobile iOS client to a local deployment.
+1. Connect a mobile Android client to a local deployment.
 
 > Note that when you connect, nothing will appear on screen - in the Inspector however, there should be a Player entity.
 
@@ -80,6 +93,8 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 1. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
 
 ## Release
+
+### Core / FPS / Blank project
 1. Merge the PR from `feature/release-<version>` into `develop`.
 1. **Rebase** master against develop by running `git checkout origin/master && git rebase origin/develop`.
 1. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from the `master`.
@@ -89,25 +104,38 @@ Note that this action is potentially destructive, be very sure before you perfor
 1. Using the Github Releases page, draft a release at the HEAD of `master`. Copy and paste the release notes from CHANGELOG.md.
 1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
 1. Publish the release.
-1. `git checkout docs/improbadoc-conversion`.
+
+### Documentation
+1. `git checkout docs-next`.
 1. Publish the docs to live using Improbadoc commands listed [here](https://improbableio.atlassian.net/wiki/spaces/GBU/pages/327485360/Publishing+GDK+Docs).
-1. Announce the release in:
-Forums
-Discord (#unity channel)
-Slack (#releases channel)
-Email (spatialos-announce)
+	- You *must* perform `improbadoc build` before publishing docs.
+1. Verify the correct docs changes are live.
+
+### Announce release
+1. Draft an announcement on:
+	* Forums
+	* Discord (#unity channel)
+	* Slack (#releases channel)
+	* Email (spatialos-announce)
+1. Verify links in the draft announcement
+1. Verify that Core, FPS and Blank project releases have been successful
+1. Verify the docs release was successful
+1. Publish announcements
 
 ## Appendix
 
-<details>
-  <summary>Forum Post Template</summary>
+### Announcement Template
+```
+Hi all,
 
- We are happy to announce the release of version x.y.z of the SpatialOS GDK for Unity along with updated versions of our FPS Starter Project and Blank Starter Project.
+We've just released the GDK for Unity <version>, which contains <some description of what's in the new release>.
 
-Please see the detailed release notes on GitHub:
+The full release notes can be found here: https://github.com/spatialos/gdk-for-unity/releases/tag/<version>
 
-GDK for Unity - https://github.com/spatialos/gdk-for-unity/releases/tag/x.y.z<br/>
-FPS Starter Project - https://github.com/spatialos/gdk-for-unity-fps-starter-project/releases/tag/x.y.z <br/>
-Blank Starter Project - https://github.com/spatialos/gdk-for-unity-blank-project/releases/tag/x.y.z<br/>
+This release also contains updated versions of our FPS Starter Project and Blank Project:
+• https://github.com/spatialos/gdk-for-unity-fps-starter-project/releases/tag/<version>
+• https://github.com/spatialos/gdk-for-unity-blank-project/releases/tag/<version>
 
-</details>
+Cheers,
+<your name here>
+```
