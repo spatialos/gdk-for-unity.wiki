@@ -172,7 +172,6 @@ We publish a [public roadmap](https://github.com/spatialos/gdk-for-unity/project
 
 * **In Research** - These features are still being researched for feasibility, use cases, and existing solutions. Features listed here may still be speculative and are not guaranteed to be done.
 * **In Design** - These features are still in the design phase and implementation has not begun.
-* **In Implementation** - These features are undergoing implementation and has not been targeted at a particular release.
 
 The columns to the right of these three represents specific releases. Releases are either planned (denoted with `[Planned]`) or done (denoted with `[Done]`). 
 
