@@ -139,6 +139,26 @@ A tracking issue should contain:
 - Relevant labels (`T: Tracking` is mandatory)
 - A reference to the internal JIRA ticket.
 
+#### Known Issues
+
+A known issue is an issue opened by a maintainer to let users know about a known issue and track its status. Examples: [#955](https://github.com/spatialos/gdk-for-unity/issues/955)
+
+Template:
+```
+**Affects:** The release that this known issue affected
+**Internal Ticket:** a linked ticket reference.
+
+---
+
+#### Description
+
+A short description.
+
+#### Workaround
+
+How to get around this issue if possible.
+```
+
 # Milestones
 
 Another way of categorizing and filtering PRs and issues is to use Milestones. These Milestones correspond to a Fix Version in JIRA and eventually to a Release in Github.
