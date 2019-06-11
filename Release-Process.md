@@ -41,7 +41,7 @@ If at any point in the below validation steps you encounter a blocker, you must 
 * Continue the validation steps from where you left off.
 
 ## Validation (Core)
-1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/content/get-started/set-up), including installing the mobile dependencies.
+1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/machine-setup), including installing the mobile dependencies.
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
 1. Validate that all Deployment Launcher functionality works as expected.
 1. Run the Release QA pipeline in Buildkite. 
