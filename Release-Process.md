@@ -74,6 +74,11 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 1. Connect a Mac client to a local deployment.
 1. Connect a mobile iOS client to a local deployment.
 1. Connect a mobile Android client to a local deployment.
+1. Enable session-based gameplay and start the [deployment manager](https://github.com/spatialos/deployment-manager). Ensure that the deployment manager is able to spin up deployments and restarts them after the session ends.
+1. Start a Windows client and connect to one of the sessions. Ensure that all buttons work and display the list of sessions as expected
+1. Start a MacOS client and connect to one of the sessions
+1. Start an Android client and connect to one of the sessions
+1. Start an iOS client and connect to one of the sessions
 
 ## Validation (Blank)
 1. Update the `gdk.pinned` file with the commit hash at the head of `develop`.
