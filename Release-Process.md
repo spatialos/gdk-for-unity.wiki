@@ -28,7 +28,7 @@ _These steps are common to all repositories._
 
 ## Implementing fixes
 
-_If you're making a docs fix, replace `feature/release-<version>` with `docs-next` when executing the below steps._
+_If you're making a docs fix, replace `origin/develop` with `docs-next` when executing the below steps._
 
 If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
 
