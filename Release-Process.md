@@ -103,9 +103,10 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 
 ### Core / FPS / Blank project
 1. Merge the PR from `feature/release-<version>` into `develop`.
-1. **Rebase** master against develop by running `git checkout origin/master && git rebase origin/develop`.
+1. Run `git fetch`.
+1. **Rebase** master against develop by running `git checkout master &&  git pull --rebase origin develop`.
 1. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from the `master`.
-1. Run `git checkout master && git push -f origin`.
+1. Run `git push -f origin`.
 Note that this action is potentially destructive, be very sure before you perform it.
 1. Re-add [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) to the `master` branch.
 1. Using the Github Releases page, draft a release at the HEAD of `master`. Copy and paste the release notes from CHANGELOG.md.
