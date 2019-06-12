@@ -111,6 +111,9 @@ Note that this action is potentially destructive, be very sure before you perfor
 1. Using the Github Releases page, draft a release at the HEAD of `master`. Copy and paste the release notes from CHANGELOG.md.
 1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
 1. Publish the release.
+1. Create issues for all new known issues in the different repos.
+1. Close resolved issues.
+1. Ensure the [Known Issues board](https://github.com/spatialos/gdk-for-unity/projects/2) is up to date.
 
 ### Documentation
 1. `git checkout docs-next`.
