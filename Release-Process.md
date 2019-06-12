@@ -33,11 +33,13 @@ _If you're making a docs fix, replace `feature/release-<version>` with `docs-nex
 If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
 
 * Raise a bug ticket detailing the blocker.
-* `git checkout feature/release-<version>` if you are not on the release branch already.
+* `git checkout origin/develop` if you are not on the release branch already.
 * `git checkout -b bugfix/UTY-xxx`
 * Fix the defect.
-* Make a commit, push, open a PR into `feature/release-<version>`.
-* When this PR is merged, `git checkout feature/release-<version>` and re-test the defect to ensure you fixed it.
+* Make a commit, push, open a PR into `develop`.
+* When this PR is merged: `git checkout feature/release-<version>`
+* Rebase the release branch on top of develop: `git rebase origin develop`
+* Re-test the defect to ensure you fixed it.
 * Continue the validation steps from where you left off.
 
 ## Validation (Core)
