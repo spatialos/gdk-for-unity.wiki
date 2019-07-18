@@ -1,1 +1,1 @@
-Just hit `init`
+Just hit `init` (sometimes) 
