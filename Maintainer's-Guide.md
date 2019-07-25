@@ -9,6 +9,35 @@
 - [Tools](#tools)
 	- [Git Aliases](#git-aliases)
 
+
+# Local workflow
+
+Since the introduction of NPM packages, the local workflow has changed a little bit.
+
+## `gdk-for-unity`
+
+After checking out the repo, make sure to run `init.sh` or `init.ps1`. This downloads the Worker SDK packages.
+
+## `gdk-for-unity-fps-starter-project`
+
+**If I am developing on `develop`**
+
+After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checkouts the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
+
+**I am investigating a bug report on a specific version or doing release QA**
+
+Don't hit `init.sh`. Let the UPM package resolution mechanism pull the correct packages.
+
+## `gdk-for-unity-blank-project`
+
+**If I am developing on `develop`**
+
+After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checkouts the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
+
+**I am investigating a bug report on a specific version or doing release QA**
+
+Don't hit `init.sh`. Let the UPM package resolution mechanism pull the correct packages.
+
 # Branching Strategy
 
 > This applies to the `gdk-for-unity`, `gdk-for-unity-fps-starter-project`, and `gdk-for-unity-blank-project` repositories.
