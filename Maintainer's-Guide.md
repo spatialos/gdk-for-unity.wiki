@@ -1,5 +1,6 @@
 > This guide is aimed at maintainers of the repository - not external contributors or users. 
 
+- [Local Workflow](#local-workflow)
 - [Branching Strategy](#branching-strategy)
 	- [Docs Workflow](#docs-workflow)
 - [Labels](#labels)
@@ -10,7 +11,7 @@
 	- [Git Aliases](#git-aliases)
 
 
-# Local workflow
+# Local Workflow
 
 Since the introduction of NPM packages, the local workflow has changed a little bit.
 
