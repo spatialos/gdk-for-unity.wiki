@@ -21,7 +21,7 @@ After checking out the repo, make sure to run `init.sh` or `init.ps1`. This down
 
 ## `gdk-for-unity-fps-starter-project`
 
-**If I am developing on `develop`**
+**I am developing on `develop`**
 
 After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checks out the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
 
@@ -31,7 +31,7 @@ Don't hit `init.sh`. Let the UPM package resolution mechanism pull the correct p
 
 ## `gdk-for-unity-blank-project`
 
-**If I am developing on `develop`**
+**I am developing on `develop`**
 
 After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checks out the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
 
