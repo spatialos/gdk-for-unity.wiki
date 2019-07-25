@@ -111,7 +111,7 @@ git cherry-pick <commit-hash>
 
 ### Experimental Branches
 
-For larger features that are best reviewed in chunks, should have an experimental branch established. The intention of an experimental branch is that individual PRs are made into the experimental branch and when its complete, can be merged into `develop` with minimal review (as all the components should have been reviewed before). It is also possible for an `experimental` branch to be dropped.
+Larger features that are best reviewed in chunks should have an experimental branch established. The intention of an experimental branch is that individual PRs are made into the experimental branch and when its complete, can be merged into `develop` with minimal review (as all the components should have been reviewed before). It is also possible for an `experimental` branch to be dropped.
 
 > Note that branch protections should be turned on for experimental branches. This ensures that the review and CI workflow is enforced for PRs into it.
 
