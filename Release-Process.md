@@ -1,49 +1,74 @@
 # GDK for Unity Release Process
 
-This document outlines the process for releasing a version of the GDK for Unity and any starter projects. Its important to note that releases **do not** have to happen in lockstep. Note that any of these releases may require a docs roll out.
+This document outlines the process for releasing a version of the GDK for Unity and the starter projects.
 
-> This process will need to be reviewed once we hit beta.
+## The Process
 
-## Terminology
-* **Release version** is the version of the SpatialOS GDK for Unity that you are releasing by performing the steps in this document.
-* **Previous version** is the latest version of the SpatialOS GDK for Unity that is currently released to customers. You can find out what this version is [here](https://github.com/spatialos/gdk-for-unity/releases).
-* **Pre-alpha version**: The SpatialOS GDK for Unity is currently in [alpha](https://docs.improbable.io/reference/latest/shared/release-policy#maturity-stages), but some of our feature modules  
-(such as the Mobile feature module) are still in pre-alpha. This is indicated by their version number, which will be formatted `0.0.x` instead of `0.1.x`, to indicate their pre-alpha state.
-
-## Pre-Validation
-
-_These steps are common to all repositories._
-
-1. Call a freeze on merges to the `develop` branch in `#dev-unity-internal`. Ask if anyone @here knows of any blocking defects in code or docs that should be resolved prior to commencement of the release process.
-1. Create a branch locally based from `origin/develop` called `feature/release-<version>`.
-	- `git checkout -b feature/release-<version> origin/develop`
-1. Update the `version` field in `packer.config.json`, which is in the root of the repository, to the release version.
-1. Update the `version` field in every `package.json` file in the repository so that they the match the release version.
-	- There is a `package.json` file in each of the `com.improbable.*` folders in `gdk-for-unity/workers/unity/Packages`.
-	- You must also update the version of the packages referenced in the `dependencies` field in these files.
-	- The version number of pre-alpha packages, such as Mobile, should be also be updated by, but they should remain in pre-alpha unless they have met our [criteria](https://docs.improbable.io/reference/latest/shared/release-policy#maturity-stages) for alpha.
-1. Open `CHANGELOG.md`, which is in the root of the repository, and put the release version and planned date of release in a `##` block. Move the `Unreleased` section above this.
-    - Look at the previous release versions in the changelog to see how this should be done.
-1. Make a commit, push, open a PR into `develop`.
+1. Announce in `#dev-unity-internal` that the release process has _**begun**_: `develop` branches frozen, etc. Ask if anyone @here knows of any blocking defects in code or docs that should be resolved prior to commencement of the release process.
+2. Run the [`gdk-for-unity-shared-ci-release` pipeline on BuildKite](https://buildkite.com/improbable/gdk-for-unity-shared-ci-release). This pipeline runs through (most) of the release process.
+	1. It will first ask you to provide a release version (e.g. - `0.2.5`)
+	2. For each repository, it will: update package versions, prepare the changelog, open a PR, and kickoff release QA.
+	3. Your job is to perform the release QA steps in the sections below: 
+		1. [`gdk-for-unity`](#gdk-for-unity)
+		2. [`gdk-for-unity-fps-starter-project`](#gdk-for-unity-fps-starter-project)
+		3. [`gdk-for-unity-blank-project`](#gdk-for-unity-blank-project)
+	4. Once QA has been completed successfully, you can unblock the pipeline and it will proceed to the next repository.
+	5. Please see the sections below: 
+3. After the pipeline has finished running, each repository will be in the following state:
+	1. `develop` will be ready-to-release.
+	2. There will be a draft release prepared.
+4. For each repository:
+	1. **Rebase** master against develop by running `git checkout master &&  git pull --rebase origin develop`.
+	2. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from `master`.
+	3. Push master with `git push -f origin master`.
+	4. Re-enable [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) on `master`.
+	5. Publish the draft release (add a nice little message at the start, see previous releases for examples).
+5. Publish docs:
+	1. Checkout the `gdk-for-unity` repository and run `./ci/generate-docs.sh <tagged-version>`. 
+	2. This will checkout the repository, re-generate API docs and push a branch (and PR if you have [Hub](TODO) setup). 
+	3. There is a small manual step: 
+		1. Checkout the branch it pushed.
+		2. Open `docs/api/.toc/toc.md`.
+		3. Copy the contents of this file into `docs/toc.md`, replacing the previous API Reference section.
+		4. Commit and push.
+	4. Get approvals and merge into `docs-next`.
+	5. **Rebase** `docs-current` against `docs-next` by running `git checkout docs-current &&  git pull --rebase origin docs-next`.
+	6. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from `docs-current`.
+	7. Push `docs-current` with `git push -f origin docs-current`.
+	8. This push will kick-off a build on BuildKite. You can find it [here](https://buildkite.com/improbable/gdk-for-unity-docs/builds?branch=docs-current).
+	9. Inspect the preview link in BuildKite and ensure that the docs look correct.
+	10. Unblock the `Publish to Production` step!
+6. Announce release
+	1. Forums
+	2. Discord
+	3. #releases channel
+	4. Internal email
 
 ## Implementing fixes
 
-_If you're making a docs fix, replace `origin/develop` with `docs-next` when executing the below steps._
+If at any point in the below validation steps you encounter a **blocker**, you must fix that defect prior to releasing. Non-blocking issues should get a JIRA ticket (and potentially a known issue depending on what it is).
 
-If at any point in the below validation steps you encounter a blocker, you must fix that defect prior to releasing. The workflow for this is:
+**I've found a blocker in gdk-for-unity while QA'ing gdk-for-unity**
 
-* Raise a bug ticket detailing the blocker.
-* `git checkout origin/develop` if you are not on the release branch already.
-* `git checkout -b bugfix/UTY-xxx`
-* Fix the defect.
-* Make a commit, push, open a PR into `develop`.
-* When this PR is merged: `git checkout feature/release-<version>`
-* Rebase the release branch on top of develop: `git rebase origin develop`
-* Re-test the defect to ensure you fixed it.
-* Continue the validation steps from where you left off.
+1. Branch off of `develop` and fix the bug. PR back into `develop`.
+2. Re-run the "Prepare GDK for Unity release" and then the "Add step for triggering release QA" build steps (sequentially).
 
-## Validation (Core)
-1. Download the SpatialOS GDK for Unity, checkout the `feature/release-<version>` branch that you created, and run the [setup steps](https://docs.improbable.io/unity/alpha/machine-setup), including installing the mobile dependencies.
+**I've found a blocker in gdk-for-unity while QA'ing FPS/Blank**
+
+1. Revert any merges made from the `feature/release-<version>` branches.
+	> Note that this step will be removed in the future!
+2. Branch off of `develop` and fix the bug. PR back into `develop`.
+3. Restart the release BuildKite pipeline. 
+
+**I've found a blocker in FPS/Blank while QA'ing FPS/Blank**
+
+1. Branch off of `develop` and fix the bug. PR back into `develop`.
+2. Re-run the "Prepare FPS/Blank release" and then the "Add step for triggering release QA" build steps (sequentially).
+
+## Release QA Steps
+
+### `gdk-for-unity`
+
 1. Ensure that each of the buttons in the `SpatialOS` toolbar behave as expected.
 1. Validate that all Deployment Launcher functionality works as expected.
 1. Run the Release QA pipeline in Buildkite. 
@@ -55,17 +80,8 @@ If at any point in the below validation steps you encounter a blocker, you must 
 1. Connect a mobile iOS client to a local deployment.
 1. Connect a mobile Android client to a local deployment.
 
-When the steps above have been executed, merge `feature/release-<version>` into `develop`.
+### `gdk-for-unity-fps-starter-project`
 
-1. After `feature/release-<version>` has been merged into develop, we need to generate updated API documentation.
-1. To do this, run `./ci/generate-docs.sh <commit_hash>` where `<commit_hash>` is the HEAD of develop. 
-	- If you have the [Hub CLI](https://github.com/spatialos/gdk-for-unity/wiki/Maintainer's-Guide#tools) setup - it should create a PR automatically.
-	- If not, the branch will be pushed and you can manually create the PR.
-
-> Note that currently the API ToC cannot be included automatically in the main ToC so updating the ToC is _still manual_. After the branch is pushed, you'll need to check it out and copy the contents of `docs/api/.toc/toc.md` into the appropriate place in `docs/toc.md`.
-
-## Validation (FPS)
-1. Update the `gdk.pinned` file with the commit hash at the head of `develop`.
 1. Open the map builder window found in: `SpatialOS/Map Builder`.
 	- Ensure that a 24 layer map generated with default map builder settings matches the navmesh in the `FPS-Development` and `FPS-SimulatedPlayerCoordinator` scenes.
 1. Launch a cloud deployment with the deployment launcher window found in: `SpatialOS/Deployment Launcher`. 
@@ -82,7 +98,8 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 1. Start an Android client and connect to one of the sessions
 1. Start an iOS client and connect to one of the sessions
 
-## Validation (Blank)
+### `gdk-for-unity-blank-project`
+
 1. Update the `gdk.pinned` file with the commit hash at the head of `develop`.
 1. Run the Release QA pipeline in Buildkite to launch a cloud deployment.
 	1. Connect a Windows and MacOS client via the launcher to the deployment.
@@ -93,48 +110,6 @@ When the steps above have been executed, merge `feature/release-<version>` into 
 1. Connect a mobile Android client to a local deployment.
 
 > Note that when you connect, nothing will appear on screen - in the Inspector however, there should be a Player entity.
-
-## Validation (Docs)
-1. Upload docs to docs-testing using Improbadoc.
-1. Validate that Improbadoc reports no broken links.
-1. Scan through the setup and tutorial guides and ensure nothing is wrong or broken.
-
-## Release
-
-### Core / FPS / Blank project
-1. Merge the PR from `feature/release-<version>` into `develop`.
-1. Run `git fetch`.
-1. **Rebase** master against develop by running `git checkout master &&  git pull --rebase origin develop`.
-1. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from the `master`.
-1. Run `git push -f origin`.
-Note that this action is potentially destructive, be very sure before you perform it.
-1. Re-add [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) to the `master` branch.
-1. Using the Github Releases page, draft a release at the HEAD of `master`. Copy and paste the release notes from CHANGELOG.md.
-1. Run `ci/pack.sh` in the repository and upload the `*.zip` file it creates.
-1. Publish the release.
-1. Create issues for all new known issues in the different repos.
-1. Close resolved issues.
-1. Ensure the [Known Issues board](https://github.com/spatialos/gdk-for-unity/projects/2) is up to date.
-
-### Documentation
-1. `git checkout docs-next`.
-1. Publish the docs to live using Improbadoc commands listed [here](https://improbableio.atlassian.net/wiki/spaces/GBU/pages/327485360/Publishing+GDK+Docs).
-	- You *must* perform `improbadoc build` before publishing docs.
-1. Verify the correct docs changes are live.
-1. Disable branch protection on `docs-current`
-1. Force push `docs-next` as the new `docs-current`
-1. Enable branch protection on `docs-current`
-
-### Announce release
-1. Draft an announcement on:
-	* Forums
-	* Discord (#unity channel)
-	* Slack (#releases channel)
-	* Email (spatialos-announce)
-1. Verify links in the draft announcement
-1. Verify that Core, FPS and Blank project releases have been successful
-1. Verify the docs release was successful
-1. Publish announcements
 
 ## Appendix
 
