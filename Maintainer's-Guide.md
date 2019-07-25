@@ -23,7 +23,7 @@ After checking out the repo, make sure to run `init.sh` or `init.ps1`. This down
 
 **If I am developing on `develop`**
 
-After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checkouts the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
+After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checks out the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
 
 **I am investigating a bug report on a specific version or doing release QA**
 
@@ -33,7 +33,7 @@ Don't hit `init.sh`. Let the UPM package resolution mechanism pull the correct p
 
 **If I am developing on `develop`**
 
-After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checkouts the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
+After checking out the repo, make sure to run `init.sh` or `init.ps1`. This checks out the version of the `gdk-for-unity` repo specified in the `gdk.pinned` file and symlinks the packages across.
 
 **I am investigating a bug report on a specific version or doing release QA**
 
