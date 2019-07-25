@@ -13,7 +13,7 @@ This document outlines the process for releasing a version of the GDK for Unity 
 		2. [`gdk-for-unity-fps-starter-project`](#gdk-for-unity-fps-starter-project)
 		3. [`gdk-for-unity-blank-project`](#gdk-for-unity-blank-project)
 	4. Once QA has been completed successfully, you can unblock the pipeline and it will proceed to the next repository.
-	5. Please see the sections below: 
+	5. Please see the [section below](#implementing-fixes) for instructions on implementing fixes.
 3. After the pipeline has finished running, each repository will be in the following state:
 	1. `develop` will be ready-to-release.
 	2. There will be a draft release prepared.
