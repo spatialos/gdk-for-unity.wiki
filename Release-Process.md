@@ -26,18 +26,13 @@ This document outlines the process for releasing a version of the GDK for Unity 
 5. Publish docs:
 	1. Checkout the `gdk-for-unity` repository and run `./ci/generate-docs.sh <tagged-version>`. 
 	2. This will checkout the repository, re-generate API docs and push a branch (and PR if you have [Hub](TODO) setup). 
-	3. There is a small manual step: 
-		1. Checkout the branch it pushed.
-		2. Open `docs/api/.toc/toc.md`.
-		3. Copy the contents of this file into `docs/toc.md`, replacing the previous API Reference section.
-		4. Commit and push.
-	4. Get approvals and merge into `docs-next`.
-	5. Checkout `docs-next` and ensure it is up-to-date by running `git checkout docs-next &&  git pull`.
-	6. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from `docs-current`.
-	7. Force push `docs-next` to `docs-current` with `git push -f origin docs-next:docs-current`.
-	8. This push will kick-off a build on BuildKite. You can find it [here](https://buildkite.com/improbable/gdk-for-unity-docs/builds?branch=docs-current).
-	9. Inspect the preview link in BuildKite and ensure that the docs look correct.
-	10. Unblock the `Publish to Production` step!
+	3. Get approvals and merge into `docs-next`.
+	4. Checkout `docs-next` and ensure it is up-to-date by running `git checkout docs-next &&  git pull`.
+	5. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from `docs-current`.
+	6. Force push `docs-next` to `docs-current` with `git push -f origin docs-next:docs-current`.
+	7. This push will kick-off a build on BuildKite. You can find it [here](https://buildkite.com/improbable/gdk-for-unity-docs/builds?branch=docs-current).
+	8. Inspect the preview link in BuildKite and ensure that the docs look correct.
+	9. Unblock the `Publish to Production` step!
 6. Announce release
 	1. Forums
 	2. Discord
