@@ -1,4 +1,4 @@
-The following changes are only required if you use any version of the GDK for Unity that is `<= 0.3.0`.
+The following changes are only required if you use any version of the GDK for Unity that is below or equal to `0.3.0`.
 
 Open your `WorkerConnector` classes, and make a change to all usages of the `LocatorFlow`.
 For example, in the Blank Project, you will have to update `UnityClientConnector.cs`.
