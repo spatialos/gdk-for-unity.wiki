@@ -23,16 +23,12 @@ This document outlines the process for releasing a version of the GDK for Unity 
 	3. Push master with `git push -f origin master`.
 	4. Re-enable [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) on `master`.
 	5. Publish the draft release (add a nice little message at the start, see previous releases for examples).
-5. Publish docs:
-	1. Checkout the `gdk-for-unity` repository and run `./ci/generate-docs.sh <tagged-version>`. 
-	2. This will checkout the repository, re-generate API docs and push a branch (and PR if you have [Hub](TODO) setup). 
-	3. Get approvals and merge into `docs-next`.
-	4. Checkout `docs-next` and ensure it is up-to-date by running `git checkout docs-next &&  git pull`.
-	5. Remove [branch protection](https://help.github.com/en/enterprise/2.16/admin/developer-workflow/configuring-protected-branches-and-required-status-checks) from `docs-current`.
-	6. Force push `docs-next` to `docs-current` with `git push -f origin docs-next:docs-current`.
-	7. This push will kick-off a build on BuildKite. You can find it [here](https://buildkite.com/improbable/gdk-for-unity-docs/builds?branch=docs-current).
-	8. Inspect the preview link in BuildKite and ensure that the docs look correct.
-	9. Unblock the `Publish to Production` step!
+5. Publish docs
+	1. For the generated API docs:
+		1. Run the following pipeline https://buildkite.com/improbable/gdk-for-unity-generate-docs against `develop`.
+		2. Unblock the pipeline with the release version (i.e. - `0.3.4`)
+		3. Once the pipeline is green, the generated docs have been published to ReadMe.
+	2. ReadMe docs - talk to your local tech writer
 6. Announce release
 	1. Forums
 	2. Discord
