@@ -28,7 +28,9 @@ This document outlines the process for releasing a version of the GDK for Unity 
 		1. Run the following pipeline https://buildkite.com/improbable/gdk-for-unity-generate-docs against `develop`.
 		2. Unblock the pipeline with the release version (i.e. - `0.3.4`)
 		3. Once the pipeline is green, the generated docs have been published to ReadMe.
-	2. ReadMe docs - talk to your local tech writer
+	2. ReadMe docs - ensure that there is a branch with the release version.
+		1. Update all the package versions for each feature module in the docs.
+		2. Update all the package versions in the make your own project section.
 6. Announce release
 	1. Forums
 	2. Discord
