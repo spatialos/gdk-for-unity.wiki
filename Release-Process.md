@@ -44,19 +44,17 @@ If at any point in the below validation steps you encounter a **blocker**, you m
 **I've found a blocker in gdk-for-unity while QA'ing gdk-for-unity**
 
 1. Branch off of `develop` and fix the bug. PR back into `develop`.
-2. Re-run the "Prepare GDK for Unity release" and then the "Add step for triggering release QA" build steps (sequentially).
+1. Re-run the "Prepare GDK for Unity release" and then the "Add step for triggering release QA" build steps (sequentially).
 
 **I've found a blocker in gdk-for-unity while QA'ing FPS/Blank**
 
-1. Revert any merges made from the `feature/release-<version>` branches.
-	> Note that this step will be removed in the future!
-2. Branch off of `develop` and fix the bug. PR back into `develop`.
-3. Restart the release BuildKite pipeline. 
+1. Branch off of `develop` and fix the bug. PR back into `develop`.
+1. Restart the release BuildKite pipeline. 
 
 **I've found a blocker in FPS/Blank while QA'ing FPS/Blank**
 
 1. Branch off of `develop` and fix the bug. PR back into `develop`.
-2. Re-run the "Prepare FPS/Blank release" and then the "Add step for triggering release QA" build steps (sequentially).
+1. Re-run the "Prepare FPS/Blank release" and then the "Add step for triggering release QA" build steps (sequentially).
 
 ## Release QA Steps
 
