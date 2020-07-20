@@ -113,5 +113,5 @@ This release also contains updated versions of our FPS Starter Project and Blank
 • https://github.com/spatialos/gdk-for-unity-blank-project/releases/tag/<version>
 
 Cheers,
-<your name here>
+The GDK for Unity team
 ```
