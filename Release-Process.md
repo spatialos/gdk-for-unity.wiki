@@ -81,11 +81,6 @@ If at any point in the below validation steps you encounter a **blocker**, you m
 1. Connect a Mac client to a cloud deployment.
 1. Connect a mobile iOS client to a cloud deployment.
 1. Connect a mobile Android client to a cloud deployment.
-1. Enable session-based gameplay and start the [deployment manager](https://github.com/spatialos/deployment-manager). Ensure that the deployment manager is able to spin up deployments and restarts them after the session ends.
-	1. Start a Windows client and connect to one of the sessions. Ensure that all buttons work and display the list of sessions as expected
-	1. Start a MacOS client and connect to one of the sessions
-	1. Start an Android client and connect to one of the sessions
-	1. Start an iOS client and connect to one of the sessions
 
 ### `gdk-for-unity-blank-project`
 
